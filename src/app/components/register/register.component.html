@@ -1,0 +1,40 @@
+<div class="container mt-5">
+    <div class="row justify-content-center">
+      <div class="col-md-6 col-lg-5">
+        <div class="card">
+          <div class="card-body">
+            <h3 class="card-title text-center mb-4">Create Your Account</h3>
+
+            <!-- Alert for error messages -->
+            <div *ngIf="errorMessage" class="alert alert-danger">
+                {{ errorMessage }}
+            </div>
+  
+            <!-- Link the form to the form group in our .ts file -->
+            <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+  
+              <!-- Username Field -->
+              <div class="mb-3">
+                <label for="username" class="form-label">Username</label>
+                <input type="text" id="username" class="form-control" formControlName="username" placeholder="Choose a username" required>
+              </div>
+  
+              <!-- Password Field -->
+              <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" id="password" class="form-control" formControlName="password" placeholder="Choose a password" required>
+              </div>
+  
+              <!-- Submit Button -->
+              <div class="d-grid">
+                <button type="submit" class="btn btn-primary" [disabled]="!registerForm.valid">
+                  Register
+                </button>
+              </div>
+  
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>

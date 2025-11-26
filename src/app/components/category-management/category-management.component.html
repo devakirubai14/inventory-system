@@ -1,0 +1,43 @@
+<div class="container mt-4">
+    <h2>Manage Categories</h2>
+    <hr>
+  
+    <!-- Form for adding a new category -->
+    <div class="card mb-4">
+      <div class="card-body">
+        <h5 class="card-title">Add New Category</h5>
+        <form [formGroup]="categoryForm" (ngSubmit)="addCategory()" class="row g-3 align-items-center">
+          <div class="col-auto flex-grow-1">
+            <label for="categoryName" class="visually-hidden">Category Name</label>
+            <input type="text" id="categoryName" class="form-control" formControlName="name" placeholder="Enter category name">
+          </div>
+          <div class="col-auto">
+            <button type="submit" class="btn btn-primary" [disabled]="!categoryForm.valid">Add Category</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  
+    <!-- Table to display existing categories -->
+    <table class="table table-striped table-hover">
+      <thead class="table-dark">
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let category of categories">
+          <td>{{ category.id }}</td>
+          <td>{{ category.name }}</td>
+          <td>
+            <button class="btn btn-sm btn-danger" (click)="deleteCategory(category.id!)">Delete</button>
+          </td>
+        </tr>
+        <tr *ngIf="categories.length === 0">
+          <td colspan="3" class="text-center">No categories found.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>

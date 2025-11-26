@@ -1,0 +1,36 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Product List</h2>
+    <!-- Show "Add" button only to admins -->
+    <button *ngIf="isAdmin$ | async" class="btn btn-primary">Add New Product</button>
+  </div>
+  
+  <table class="table table-striped table-hover">
+    <thead class="table-dark">
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Description</th>
+        <th>Price</th>
+        <th>Quantity</th>
+        <!-- Show "Actions" column only to admins -->
+        <th *ngIf="isAdmin$ | async">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let product of products">
+        <td>{{ product.id }}</td>
+        <td>{{ product.name }}</td>
+        <td>{{ product.description }}</td>
+        <td>{{ product.price | currency:'USD' }}</td>
+        <td>{{ product.quantity }}</td>
+        <!-- Show action buttons only to admins -->
+        <td *ngIf="isAdmin$ | async">
+          <button class="btn btn-sm btn-secondary me-2">Edit</button>
+          <button class="btn btn-sm btn-danger" (click)="deleteProduct(product.id!)">Delete</button>
+        </td>
+      </tr>
+      <tr *ngIf="products.length === 0">
+          <td [attr.colspan]="(isAdmin$ | async) ? 6 : 5" class="text-center">No products found.</td>
+      </tr>
+    </tbody>
+  </table>
